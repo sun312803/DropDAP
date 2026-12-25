@@ -1,0 +1,22 @@
+# Build output
+build/
+*.o
+*.d
+*.elf
+*.map
+*.hex
+
+# Raw binaries / chip flash backups
+*.bin
+
+# Auto-generated code backups
+*.bak
+*.old
+
+# Logs and IDE user state
+*.log
+.eide.usr.ctx.json
+
+# Vendor flash algorithms: not ours to redistribute
+*.FLM
+*.flm

@@ -1,0 +1,211 @@
+version: "4.1"
+name: ATLINK
+type: ARM
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: cmsis
+      files:
+        - path: ../../libraries/cmsis/cm4/device_support/system_at32f403a_407.c
+        - path: startup_at32f403a_407.s
+      folders: []
+    - name: firmware
+      files:
+        - path: ../../libraries/drivers/src/at32f403a_407_spi.c
+        - path: ../../libraries/drivers/src/at32f403a_407_acc.c
+        - path: ../../libraries/drivers/src/at32f403a_407_crm.c
+        - path: ../../libraries/drivers/src/at32f403a_407_exint.c
+        - path: ../../libraries/drivers/src/at32f403a_407_flash.c
+        - path: ../../libraries/drivers/src/at32f403a_407_gpio.c
+        - path: ../../libraries/drivers/src/at32f403a_407_misc.c
+        - path: ../../libraries/drivers/src/at32f403a_407_pwc.c
+        - path: ../../libraries/drivers/src/at32f403a_407_usart.c
+        - path: ../../libraries/drivers/src/at32f403a_407_usb.c
+      folders: []
+    - name: user
+      files:
+        - path: ../src/atlink_offline.c
+        - path: ../src/atlink_flm.c
+        - path: ../src/atlink_swd.c
+        - path: ../src/atlink_storage.c
+        - path: ../src/atlink_msc_scsi.c
+        - path: ../src/msc_diskio.c
+        - path: ../src/spi_flash.c
+        - path: ../src/at32f403a_407_int.c
+        - path: ../src/at32f403a_407_wk_config.c
+        - path: ../src/main.c
+        - path: ../src/wk_system.c
+        - path: ../src/wk_acc.c
+        - path: ../src/wk_usart.c
+        - path: ../src/wk_usbfs.c
+        - path: ../src/usb_app.c
+        - path: ../src/atlink_desc.c
+        - path: ../src/atlink_class.c
+        - path: ../src/atlink_app.c
+      folders: []
+    - name: free_dap
+      files:
+        - path: ../src/free_dap/dap.c
+      folders: []
+    - name: fatfs
+      files:
+        - path: ../src/fatfs/diskio.c
+        - path: ../src/fatfs/ff.c
+      folders: []
+    - name: usbd_drivers
+      files:
+        - path: ../../middlewares/usbd_drivers/src/usbd_core.c
+        - path: ../../middlewares/usbd_drivers/src/usbd_int.c
+        - path: ../../middlewares/usbd_drivers/src/usbd_sdr.c
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 3e91da45ff3173e50036636bd3f5d6ec
+targets:
+  Debug:
+    cppPreprocessAttrs:
+      defineList:
+        - AT_START_F403A_V1
+        - AT32F403ACGT7
+        - USE_STDPERIPH_DRIVER
+      incList:
+        - ../../libraries/drivers/inc
+        - ../../libraries/cmsis/cm4/core_support
+        - ../../libraries/cmsis/cm4/device_support
+        - ../inc
+        - ../inc/fatfs
+        - ../inc/free_dap
+        - ../../middlewares/usbd_drivers/inc
+      libList: []
+    excludeList: []
+    settings: {}
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: single
+        options:
+          version: 5
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: ""
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: ""
+            language-c: c99
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-2
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            misc-control: []
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: ""
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: AT32F403AxG_FLASH.ld
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      Custom:
+        bin: ""
+        commandLine: '"C:\Program Files\Git\usr\bin\bash.exe" ./flash.sh'
+        eraseChipCommand: ""
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      OpenOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        interface: stlink
+        target: stm32f1x
+    uploader: Custom
+  Release:
+    cppPreprocessAttrs:
+      defineList: []
+      incList:
+        - ../../libraries/drivers/inc
+        - ../../libraries/cmsis/cm4/core_support
+        - ../../libraries/cmsis/cm4/device_support
+        - ../inc
+        - ../inc/fatfs
+        - ../inc/free_dap
+        - ../../middlewares/usbd_drivers/inc
+      libList: []
+    excludeList: []
+    settings: {}
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M3
+        floatingPointHardware: none
+        options:
+          version: 5
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: ""
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: ""
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-size
+            signed-char: true
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            misc-control:
+              - -fmessage-length=0
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: ""
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: ""
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink
