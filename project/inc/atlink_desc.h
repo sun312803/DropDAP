@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_desc.h
-  * @brief    usb descriptors of the ATLINK composite device:
+  * @brief    usb descriptors of the DropDAP composite device:
   *           interface 0/1: cdc acm (usart1 bridge)
   *           interface 2  : cmsis-dap v2 (vendor class, winusb)
   *           interface 3  : mass storage (w25q128, offline images)
@@ -25,13 +25,13 @@ extern "C" {
 /* bumped whenever the interface set changes, windows caches per bcdDevice too */
 #define ATLINK_BCD_DEVICE                0x0102
 
-#define ATLINK_MANUFACTURER_STRING       "ATLINK"
-#define ATLINK_PRODUCT_STRING            "ATLINK CMSIS-DAP"
+#define ATLINK_MANUFACTURER_STRING       "DropDAP"
+#define ATLINK_PRODUCT_STRING            "DropDAP CMSIS-DAP"
 /* openocd / pyocd find the v2 interface by "CMSIS-DAP" in this string */
-#define ATLINK_DAP_INTERFACE_STRING      "ATLINK CMSIS-DAP v2"
-#define ATLINK_CONFIGURATION_STRING      "ATLINK Config"
-#define ATLINK_CDC_FUNCTION_STRING       "ATLINK Virtual COM Port"
-#define ATLINK_MSC_INTERFACE_STRING      "ATLINK Offline Disk"
+#define ATLINK_DAP_INTERFACE_STRING      "DropDAP CMSIS-DAP v2"
+#define ATLINK_CONFIGURATION_STRING      "DropDAP Config"
+#define ATLINK_CDC_FUNCTION_STRING       "DropDAP Virtual COM Port"
+#define ATLINK_MSC_INTERFACE_STRING      "DropDAP Offline Disk"
 
 /* extra string indices past the core's fixed ones (0..5); the core hands
    requests for them to the class setup handler */

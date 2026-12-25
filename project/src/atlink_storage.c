@@ -11,7 +11,7 @@
 #include "at32f403a_407.h"
 #include "spi_flash.h"
 
-#define VOLUME_LABEL                     "ATLINK"
+#define VOLUME_LABEL                     "DROPDAP"
 
 static FATFS fs, lib_fs;
 static uint32_t flash_id;
@@ -24,12 +24,12 @@ static uint8_t mkfs_work[FF_MAX_SS * 8];
 /* utf-8 with bom so notepad shows the chinese text */
 static const char readme_text[] =
   "\xEF\xBB\xBF"
-  "ATLINK \xE7\xA6\xBB\xE7\xBA\xBF\xE7\x83\xA7\xE5\xBD\x95 / ATLINK offline programming\r\n"
+  "DropDAP \xE7\xA6\xBB\xE7\xBA\xBF\xE7\x83\xA7\xE5\xBD\x95 / DropDAP offline programming\r\n"
   "\r\n"
   "Copy these files to this drive, then press SW3 (KEY1):\r\n"
   "  *.HEX or *.BIN   firmware image (one of them)\r\n"
   "  *.FLM            flash algorithm from the chip's Keil pack\r\n"
-  "                   SW3 also saves it inside ATLINK, hidden from the PC\r\n"
+  "                   SW3 also saves it inside DropDAP, hidden from the PC\r\n"
   "                   (STM32F103 / F407 / L431 / H723: once saved, it can be\r\n"
   "                   deleted from this drive and is selected automatically)\r\n"
   "  CONFIG.INI       optional, see below\r\n"

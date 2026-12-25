@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_app.c
-  * @brief    ATLINK application: cmsis-dap request loop and usart1 <-> usb cdc bridge
+  * @brief    DropDAP application: cmsis-dap request loop and usart1 <-> usb cdc bridge
   *
   *           usart1 (PA9 tx / PA10 rx) is the target uart. both directions go
   *           through interrupt driven ring buffers so a slow baud rate never
@@ -121,7 +121,7 @@ void USART1_IRQHandler(void)
 
 /**
   * @brief  status line for the host: queued into the usart1 -> usb direction,
-  *         so it shows up on the ATLINK com port
+  *         so it shows up on the DropDAP com port
   * @param  s: text without line end
   * @retval none
   */
@@ -131,7 +131,7 @@ uint32_t atlink_log_pos;
 
 void atlink_app_log(const char *s)
 {
-  static const char prefix[] = "[ATLINK] ";
+  static const char prefix[] = "[DropDAP] ";
   const char *parts[3] = { prefix, s, "\r\n" };
   int i;
 

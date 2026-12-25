@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_class.h
-  * @brief    usb class handler of the ATLINK composite device (cdc + cmsis-dap v2 + msc)
+  * @brief    usb class handler of the DropDAP composite device (cdc + cmsis-dap v2 + msc)
   **************************************************************************
   */
 

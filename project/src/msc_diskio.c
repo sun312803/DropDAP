@@ -27,7 +27,7 @@ static uint8_t scsi_inquiry[36] =
   0x02,                                  /* response data format */
   36 - 5,                                /* additional length */
   0x00, 0x00, 0x00,
-  'A', 'T', 'L', 'I', 'N', 'K', ' ', ' ',                               /* vendor, 8 */
+  'D', 'r', 'o', 'p', 'D', 'A', 'P', ' ',                               /* vendor, 8 */
   'O', 'f', 'f', 'l', 'i', 'n', 'e', ' ', 'D', 'i', 's', 'k', ' ', ' ', ' ', ' ', /* product, 16 */
   '1', '.', '0', '0',                                                   /* revision, 4 */
 };

@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_desc.c
-  * @brief    usb descriptors of the ATLINK composite device (cdc + cmsis-dap v2 + msc)
+  * @brief    usb descriptors of the DropDAP composite device (cdc + cmsis-dap v2 + msc)
   *           parts are based on the usb examples in the artery bsp, which is
   *           copyright (c) artery technology and under its own terms.
   **************************************************************************

@@ -2,7 +2,7 @@
   **************************************************************************
   * @file     atlink_offline.h
   * @brief    offline programming: KEY1 programs the image stored on the
-  *           ATLINK drive into the target with the drive's .FLM algorithm
+  *           DropDAP drive into the target with the drive's .FLM algorithm
   **************************************************************************
   */
 

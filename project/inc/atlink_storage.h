@@ -23,7 +23,7 @@ extern "C" {
 void atlink_storage_init(void);
 
 /* wipe the drive: fat with 4 kB clusters aligned to the flash sectors,
-   label ATLINK, README.TXT. the host must not have the drive mounted. */
+   label DROPDAP, README.TXT. the host must not have the drive mounted. */
 int atlink_storage_format(void);
 
 /* bytes of the flash the host sees as its drive. a drive formatted by older

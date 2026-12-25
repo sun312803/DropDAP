@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_app.h
-  * @brief    ATLINK application: cmsis-dap request loop and usart1 <-> usb cdc bridge
+  * @brief    DropDAP application: cmsis-dap request loop and usart1 <-> usb cdc bridge
   **************************************************************************
   */
 

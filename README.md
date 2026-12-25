@@ -2,7 +2,7 @@
 
 基于 AT32F403A 的 SWD 调试器/烧录器固件。一根 USB 线同时提供在线调试、虚拟串口和 U 盘，把固件拷进 U 盘后，按一下按键即可脱机烧录。
 
-> 本项目原名 ATLINK，与雅特力官方的 AT-Link 无关。U 盘名、USB 设备名、日志前缀和工程文件名目前仍沿用 `ATLINK`。
+> 本项目基于雅特力（Artery）官方的 AT-Link 制作，原名 ATLINK。DropDAP 是个人开源项目，不是雅特力官方产品。工程文件名和代码内部标识仍沿用 `ATLINK`。
 
 ## 功能
 
@@ -66,7 +66,7 @@ openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/<目标>.
 
 ## 离线烧录
 
-1. 将 DropDAP 接到电脑，打开名为 `ATLINK` 的 U 盘。
+1. 将 DropDAP 接到电脑，打开名为 `DROPDAP` 的 U 盘。
 2. 拷入一个 `.HEX` 或 `.BIN` 固件（两者同时存在时使用 HEX），并准备烧录算法：
    - **STM32F103、F407、L431、H723**：首次使用时，将对应的 `.FLM` 放到 U 盘根目录，或放到 U 盘的 `FLM` 文件夹内。按 SW3 时会自动存入隐藏算法库，之后可从 U 盘删除。
    - **其他芯片**：将对应的 `.FLM` 放到 U 盘根目录，只放一个（怎么选见 [FLM 选型说明](FLM/选型说明.md)）。
@@ -81,7 +81,7 @@ openocd -f interface/cmsis-dap.cfg -c "transport select swd" -f target/<目标>.
 - **成功**：LED5 常亮，LED4 熄灭。
 - **失败**：LED4 和 LED5 一起闪烁，闪烁次数即错误码，每轮间隔 1 秒。
 
-虚拟串口会输出以 `[ATLINK]` 开头的详细日志。
+虚拟串口会输出以 `[DropDAP]` 开头的详细日志。
 
 ### 自动识别芯片
 
@@ -200,7 +200,7 @@ bash flash.sh
 ## 常见问题
 
 **设备管理器中的串口显示为 "USB 串行设备"**
-这是 Windows 的默认名称，不影响使用。双击 `project/tools/rename_com_port.bat` 并允许管理员权限，可改名为 `ATLINK Virtual COM Port`。串口号变化后需重新运行。
+这是 Windows 的默认名称，不影响使用。双击 `project/tools/rename_com_port.bat` 并允许管理员权限，可改名为 `DropDAP Virtual COM Port`。串口号变化后需重新运行。
 
 **U 盘中的 README.TXT 与本文不一致**
 以本文为准。该文件只在格式化 U 盘时生成，升级固件不会更新旧文件。如需更新，请先备份 U 盘中的文件，再重新格式化。

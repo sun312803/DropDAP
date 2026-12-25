@@ -1,11 +1,11 @@
-# Renames the ATLINK virtual COM port from "USB Serial Device (COMx)" to
-# "ATLINK Virtual COM Port (COMx)" on this PC.
+# Renames the DropDAP virtual COM port from "USB Serial Device (COMx)" to
+# "DropDAP Virtual COM Port (COMx)" on this PC.
 #
 # Windows' inbox usbser.inf names every CDC port "USB Serial Device" and ignores
 # the name the device reports, so the friendly name is set per device instance
 # instead. Needs administrator rights; the name survives replugging and reboots.
 # Run it again if the port gets a new COM number.
-param([string]$Name = 'ATLINK Virtual COM Port', [switch]$List)
+param([string]$Name = 'DropDAP Virtual COM Port', [switch]$List)
 
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $List -and -not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -61,7 +61,7 @@ for ($i = 0; ; $i++) {
     $req = 0
     [void][SetupApi]::SetupDiGetDeviceInstanceId($set, [ref]$data, $sb, $sb.Capacity, [ref]$req)
     $id = $sb.ToString()
-    # interface 0 of the ATLINK composite device = the cdc port
+    # interface 0 of the DropDAP composite device = the cdc port
     if ($id -notmatch '^USB\\VID_2E3C&PID_57D0&MI_00\\') { continue }
 
     $port = (Get-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Enum\$id\Device Parameters" -ErrorAction SilentlyContinue).PortName
@@ -77,4 +77,4 @@ for ($i = 0; ; $i++) {
     }
 }
 [void][SetupApi]::SetupDiDestroyDeviceInfoList($set)
-if ($done -eq 0) { Write-Host 'No ATLINK COM port found. Is the ATLINK plugged in?' -ForegroundColor Yellow }
+if ($done -eq 0) { Write-Host 'No DropDAP COM port found. Is the DropDAP plugged in?' -ForegroundColor Yellow }

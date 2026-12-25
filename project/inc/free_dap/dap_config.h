@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     dap_config.h
-  * @brief    free-dap port for the ATLINK board (AT32F403A)
+  * @brief    free-dap port for the DropDAP board (AT32F403A)
   *
   *           SWCLK  PB12   push-pull
   *           SWDIO  PB13   push-pull / floating input (direction switched)
@@ -33,8 +33,8 @@
 #define DAP_CONFIG_PACKET_SIZE         64
 #define DAP_CONFIG_PACKET_COUNT        4
 
-#define DAP_CONFIG_VENDOR_STR          "ATLINK"
-#define DAP_CONFIG_PRODUCT_STR         "ATLINK CMSIS-DAP"
+#define DAP_CONFIG_VENDOR_STR          "DropDAP"
+#define DAP_CONFIG_PRODUCT_STR         "DropDAP CMSIS-DAP"
 #define DAP_CONFIG_SER_NUM_STR         atlink_serial_number
 #define DAP_CONFIG_CMSIS_DAP_VER_STR   "2.0.0"
 #define DAP_CONFIG_FW_VER_STR          "1.0.0"

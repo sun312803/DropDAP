@@ -1,7 +1,7 @@
 /**
   **************************************************************************
   * @file     atlink_class.c
-  * @brief    usb class handler of the ATLINK composite device (cdc + cmsis-dap v2 + msc)
+  * @brief    usb class handler of the DropDAP composite device (cdc + cmsis-dap v2 + msc)
   *
   *           both functions share one class handler: requests are split by
   *           interface number, endpoint events by endpoint number.
